@@ -1,0 +1,12 @@
+# Copy this file to <project>/.cargo/config.toml in each Rust project.
+# probe-rs is used for flashing and debugging via the on-board OpenSDA / J-Link.
+
+[build]
+target = "thumbv7em-none-eabihf"    # Cortex-M7 + hard FP
+
+[target.thumbv7em-none-eabihf]
+runner = "probe-rs run --chip S32K344"
+rustflags = [
+    "-C", "link-arg=-Tmemory.x",
+    "-C", "link-arg=-Tlink.x",
+]

@@ -1,33 +1,41 @@
 # Hardware Notes — S32K344MINI-EVB / FRDM-A-S32K344
 
-## Board overview
+## Board overview (UM12406 Rev 2.0 — FRDM-A-S32K344)
 
 | Item | Detail |
 |------|--------|
-| MCU | NXP S32K344 — dual Cortex-M7 @ 160 MHz, 4 MB Flash, 512 KB SRAM |
-| Form factor | Arduino UNO-compatible headers |
-| Debug probe | On-board OpenSDA (DAPLink firmware) |
-| CAN transceiver | TJA1443AT (CAN FD, up to 8 Mbit/s data phase) |
-| Power | USB (5 V) or external 5–12 V via barrel jack |
+| MCU | NXP S32K344HMS, dual Cortex-M7 lockstep @ 160 MHz, 4 MB Flash, ASIL-D |
+| Form factor | Arduino UNO-compatible headers (JA1, JA3, JA6, J2, J4, J5) |
+| Debug — on-board | OpenSDA via MK26 K26 MCU + USB-C |
+| Debug — external | 20-pin JTAG Cortex ETM connector (J9, disable JP11 to use) |
+| CAN transceiver | TJA1043 (CAN FD 5 Mbit/s) |
+| LIN transceiver | TJA1022 (Dual LIN, SAE J2602) |
+| Ethernet | KSZ8091RNDIA 100BASE-TX → RJ45 (J7); SABRE connector (J8, DNP) |
+| Power | USB-C (5 V via PTN5110 PD PHY, up to 20 V negotiable) |
+| Onboard sensors | FXLS8964 accelerometer, P3T1750 temperature sensor |
+| Extra memory | 64 MB QSPI Serial NOR Flash |
+| Power management | FS26 SBC: +5 V, +3.3 V, +1.5 V rails |
 
-## Key pin assignments (verify against schematic)
+## Key pin assignments (UM12406 Table 1 — verified against schematic)
 
-| Function | MCU Pin | Arduino Header |
-|----------|---------|---------------|
-| LED (green) | PTD15 | — (on-board) |
-| USER button | PTA25 | — (on-board) |
-| UART TX (LINFlexD0) | PTA3  | D1 |
-| UART RX (LINFlexD0) | PTA2  | D0 |
-| CAN FD TX (FlexCAN0) | PTA7  | — |
-| CAN FD RX (FlexCAN0) | PTA6  | — |
-| SPI MOSI (LPSPI0) | PTB2  | D11 |
-| SPI MISO (LPSPI0) | PTB3  | D12 |
-| SPI SCK  (LPSPI0) | PTB0  | D13 |
-| I2C SDA  (LPI2C0)  | PTA15 | A4 |
-| I2C SCL  (LPI2C0)  | PTA16 | A5 |
-| ADC0_AN0          | PTA0  | A0 |
+| Function | MCU Pin | Notes |
+|----------|---------|-------|
+| RGB LED Red   | PTA29 | D16, Active High |
+| RGB LED Green | PTA30 | D16, Active High |
+| RGB LED Blue  | PTA31 | D16, Active High |
+| User Button 0 | SW2   | Active High |
+| User Button 1 | SW3   | Active High |
+| UART RX (OpenSDA) | PTA15 – LPUART6_RX | PC serial via USB-C |
+| UART TX (OpenSDA) | PTA16 – LPUART6_TX | PC serial via USB-C |
+| CAN TX (FlexCAN0) | CAN0_TX | via TJA1043 → J15 CANH/CANL |
+| CAN RX (FlexCAN0) | CAN0_RX | via TJA1043 → J15 |
+| LIN 1 | LPUART9 | J14-2 |
+| LIN 2 | LPUART5 | J14-3 |
+| I2C SCL (PD PHY) | PTC7 – LPI2C_SCL | PTN5110 + NX20P3483 |
+| I2C SDA (PD PHY) | PTC6 – LPI2C_SDA | PTN5110 + NX20P3483 |
+| ADC Potentiometer | USER POT | Rotary, analog input |
 
-> Always cross-check against the official schematic PDF from NXP before wiring anything.
+> Note: This board uses **LPUART** (not LINFlexD). LINFlexD was the S32K1xx UART peripheral.
 
 ## Clock tree (default after reset)
 
